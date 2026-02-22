@@ -101,16 +101,12 @@ jobs:
       - name: Export VCPKG_ROOT
         run: echo "VCPKG_ROOT=${{ github.workspace }}\\vcpkg" >> $env:GITHUB_ENV
 
-      - name: Install dependencies via vcpkg (manifest)
-        uses: lukka/run-vcpkg@v11
-        with:
-          runVcpkgInstall: true
-          vcpkgJsonGlob: '**/vcpkg.json'
+      - name: Install dependencies via vcpkg (manual debug)
+        run: |
+          cd $env:GITHUB_WORKSPACE
+          vcpkg install --triplet x64-windows --debug
         env:
           VCPKG_ROOT: ${{ github.workspace }}\vcpkg
-          VCPKG_DEFAULT_TRIPLET: x64-windows
-          VCPKG_LOG: 1
-          VCPKG_VERBOSE: 1
 
       # -------------------------------
       # CMake configure, build, package
